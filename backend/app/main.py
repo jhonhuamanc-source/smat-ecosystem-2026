@@ -1,7 +1,10 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
-from . import models, schemas, auth, database
+from models import *
+from schemas import *
+from auth import *
+from database import *
 
 models.Base.metadata.create_all(bind=database.engine)
 app = FastAPI(title="SMAT API - Unidad I")
